@@ -37,7 +37,6 @@ class StancesTest extends TestCase
         ]);
     }
 
-
     /** @return array<string, mixed> */
     private function draft(array $body = [], int $as = 2): array
     {

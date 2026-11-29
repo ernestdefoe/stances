@@ -43,7 +43,6 @@ class ReviewFindingsTest extends TestCase
         ]);
     }
 
-
     private function draft(array $body = [], int $as = 2): array
     {
         [$status, $json] = $this->call('POST', '/api/stances', $as, $body + ['type' => 'agree', 'question' => 'The trade deadline should move to week 10.', 'labels' => ['Agree', 'Disagree']]);

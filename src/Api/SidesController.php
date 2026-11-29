@@ -15,7 +15,7 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * GET /api/stances/{id}/sides?choice=N
+ * GET /api/stances/{id}/sides?choice=N.
  *
  * "Show replies from": the ids of the posts in this discussion the viewer can see whose authors
  * are on that side now, with the opening post first. The forum points the post stream at these

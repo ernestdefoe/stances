@@ -12,7 +12,6 @@ use Flarum\Api\Context;
 use Flarum\Api\Resource\DiscussionResource;
 use Flarum\Api\Schema;
 use Flarum\Discussion\Discussion;
-use Illuminate\Database\Query\Builder as QueryBuilder;
 use Psr\Http\Message\ServerRequestInterface;
 use WeakMap;
 

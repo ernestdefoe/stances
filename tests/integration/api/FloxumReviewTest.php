@@ -35,7 +35,6 @@ class FloxumReviewTest extends TestCase
         ]);
     }
 
-
     private function draft(int $as = 2): int
     {
         [$status, $json] = $this->call('POST', '/api/stances', $as, ['type' => 'agree', 'question' => 'The trade deadline should move to week 10.', 'labels' => ['Agree', 'Disagree']]);

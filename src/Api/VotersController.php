@@ -12,7 +12,7 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * GET /api/stances/{id}/voters?choice=N&page[offset]=M
+ * GET /api/stances/{id}/voters?choice=N&page[offset]=M.
  *
  * Who chose what, 50 at a time. Never for an anonymous block, and only once the viewer may see
  * the results: a voters list would give away results that are still hidden.

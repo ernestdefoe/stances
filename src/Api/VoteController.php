@@ -12,7 +12,7 @@ use Psr\Http\Message\ServerRequestInterface;
 
 /**
  * POST   /api/stances/{id}/vote   {choice}: vote, or change it where the block allows
- * DELETE /api/stances/{id}/vote   take it back where the block allows
+ * DELETE /api/stances/{id}/vote   take it back where the block allows.
  */
 class VoteController extends Handler
 {

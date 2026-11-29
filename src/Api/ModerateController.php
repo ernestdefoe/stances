@@ -13,7 +13,7 @@ use Psr\Http\Message\ServerRequestInterface;
 /**
  * POST   /api/stances/{id}/reset     moderators: wipe the votes and their history
  * POST   /api/stances/{id}/feature   {on}: show it above the discussion (the starter or a moderator)
- * POST   /api/stances/{id}/badge     {on}: make the discussion's badges from it (the starter or a moderator)
+ * POST   /api/stances/{id}/badge     {on}: make the discussion's badges from it (the starter or a moderator).
  */
 class ModerateController extends Handler
 {

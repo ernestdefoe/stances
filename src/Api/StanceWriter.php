@@ -113,6 +113,7 @@ class StanceWriter
             if ($block->isClosed()) {
                 return $block->closes_at;
             }
+
             try {
                 $given = is_string($value) && $value !== '' ? Carbon::parse($value)->utc() : null;
             } catch (\Throwable) {
