@@ -1,0 +1,64 @@
+// Composer header chip, styled like FoF Polls' "Add poll". Core gives every .ComposerBody-header > li
+// margin-right: -4px, which leaves neighbours touching; the chip sets 15px on both sides of itself.
+.chip(@p) {
+  // The chip owns the gap on its leading edge: 15px, measured pill edge to pill edge, whatever the item before it
+  // does. That item's trailing margins (its li and the li's direct child, where FoF Polls keeps a 15px of its own)
+  // are neutralised; before 1.0.4 the two added up to 30px (Brainstorm 1.3.4). Its trailing 15px serves an item
+  // that doesn't space itself (the discussion title field); a kit chip that follows zeroes it with this same rule.
+  // Baseline, like every core and FoF header item: vertical-align: middle sat the chip 3px below FoF Polls' pill.
+  .ComposerBody-header > .@{p}-ComposerChip-item {
+    margin-inline-start: 15px;
+    margin-inline-end: 15px;
+    vertical-align: baseline;
+  }
+
+  .ComposerBody-header > li:has(+ .@{p}-ComposerChip-item),
+  .ComposerBody-header > li:has(+ .@{p}-ComposerChip-item) > * {
+    margin-inline-end: 0;
+  }
+
+  // First in the header (a new discussion): no leading gap.
+  .ComposerBody-header > .@{p}-ComposerChip-item:first-child {
+    margin-inline-start: 0;
+  }
+
+  .@{p}-ComposerChip {
+    .focus-ring();
+  }
+
+  // FoF Polls' own label box: inline-block at vertical-align: bottom puts it on the same centre line (±0px).
+  html:not(#x-hi) .@{p}-ComposerChip-label {
+    display: inline-block;
+    vertical-align: bottom;
+    padding: 0.1em 0.5em;
+    border-width: 1px;
+    border-style: solid;
+    border-color: var(--primary-color);
+    border-radius: var(--border-radius);
+    background: var(--body-bg);
+    color: var(--control-color);
+    font-size: 85%;
+    font-weight: 600;
+    text-transform: none;
+    white-space: nowrap;
+
+    .@{p}-ComposerChip-icon {
+      margin-inline-end: 5px;
+    }
+
+    &.is-empty {
+      background: transparent;
+      border-style: dotted;
+      border-color: var(--muted-color);
+      color: var(--muted-color);
+    }
+  }
+
+  // Hover and keyboard focus: the dotted "add" look firms up, as FoF Polls' pill does (Brainstorm 1.3.3).
+  html:not(#x-hi) .@{p}-ComposerChip:hover .@{p}-ComposerChip-label.is-empty,
+  html:not(#x-hi) .@{p}-ComposerChip:focus-visible .@{p}-ComposerChip-label.is-empty {
+    border-style: solid;
+    border-color: var(--primary-color);
+    color: var(--control-color);
+  }
+}

@@ -2,7 +2,6 @@ import app from 'flarum/forum/app';
 import { extend, override } from 'flarum/common/extend';
 import type ItemList from 'flarum/common/utils/ItemList';
 import LinkButton from 'flarum/common/components/LinkButton';
-import Button from 'flarum/common/components/Button';
 import Icon from 'flarum/common/components/Icon';
 import Tooltip from 'flarum/common/components/Tooltip';
 import Notification from 'flarum/forum/components/Notification';
@@ -24,6 +23,7 @@ export { default as extend } from './extend';
 
 declare const m: Mithril.Static;
 
+import addComposerChip from './kit/composerChip';
 const ui = () => import('./components');
 
 class MilestoneNotification extends Notification {
@@ -61,34 +61,6 @@ function scan(post: any, root: Element | null) {
     todo.push([holder, id]);
   });
   if (todo.length) ui().then(({ mountCard }) => todo.forEach(([holder, id]) => mountCard(holder, id)));
-}
-
-/** The composer pill: "+ Add stance", or how many blocks the text holds. Opens the list or the dialog. */
-function composerPill(this: any, items: ItemList<Mithril.Children>, priority: number) {
-  const composer = this.composer || this.attrs.composer;
-  const discussion = this.attrs.discussion || this.attrs.post?.discussion?.();
-  const allowed = discussion?.attribute('stanceCanCreate') ?? app.forum.attribute('stancesCanCreate');
-  if (!app.session.user || !allowed) return;
-
-  const count = markerIds(composer).length;
-  items.add(
-    'stances',
-    <Button
-      className="StancePill Button Button--ua-reset"
-      onclick={() =>
-        ui().then(({ ComposerModal, openAdd }) => {
-          const attrs = composer.body.attrs;
-          if (!count && !attrs.stances?.length && !attrs.post) openAdd(composer);
-          else app.modal.show(ComposerModal, { composer });
-        })
-      }
-    >
-      <span className={`StancePill-label${count ? '' : ' StancePill-label--none'}`}>
-        <Icon name="fas fa-scale-balanced" /> {count ? t('composer.pill_count', { count }) : t('composer.pill_add')}
-      </span>
-    </Button>,
-    priority
-  );
 }
 
 class ClosedNotification extends MilestoneNotification {
@@ -188,15 +160,34 @@ app.initializers.add('ernestdefoe/stances', () => {
     return original(number, noAnimation);
   });
 
-  // In the composer header, after the title (phones lift the first item into the top bar).
-  extend('flarum/forum/components/DiscussionComposer', 'headerItems', function (this: any, items: ItemList<Mithril.Children>) {
-    composerPill.call(this, items, 1);
-  });
-  extend('flarum/forum/components/ReplyComposer', 'headerItems', function (this: any, items: ItemList<Mithril.Children>) {
-    composerPill.call(this, items, -6);
-  });
-  extend('flarum/forum/components/EditPostComposer', 'headerItems', function (this: any, items: ItemList<Mithril.Children>) {
-    composerPill.call(this, items, -6);
+  // The composer chip ("Add stance" / "2 stance blocks"): the UI kit orders it after a reply's or an edit's
+  // title (phones lift the first header item into the top bar), spaces it 15px from its neighbours edge to
+  // edge and lines it up with FoF Polls' pill. The edit composer carries the post, and the discussion with it.
+  const composerOf = (body: any) => body.composer || body.attrs.composer;
+  const blocks = (body: any) => markerIds(composerOf(body)).length;
+  addComposerChip({
+    key: 'stances',
+    icon: 'fas fa-scale-balanced',
+    composers: ['discussion', 'reply', 'edit'],
+    visible: (body) => {
+      const discussion = body.attrs.discussion || body.attrs.post?.discussion?.();
+      const allowed = discussion?.attribute('stanceCanCreate') ?? app.forum.attribute('stancesCanCreate');
+      return !!app.session.user && !!allowed;
+    },
+    active: (body) => blocks(body) > 0,
+    label: (body) => {
+      const count = blocks(body);
+      return count ? t('composer.pill_count', { count }) : t('composer.pill_add');
+    },
+    onclick: (body) => {
+      const composer = composerOf(body);
+      const count = markerIds(composer).length;
+      ui().then(({ ComposerModal, openAdd }) => {
+        const attrs = composer.body.attrs;
+        if (!count && !attrs.stances?.length && !attrs.post) openAdd(composer);
+        else app.modal.show(ComposerModal, { composer });
+      });
+    },
   });
 
   // A discussion with an open block the member hasn't voted on (admin setting, off by default).
