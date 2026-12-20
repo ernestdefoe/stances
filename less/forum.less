@@ -54,7 +54,7 @@
   border-radius: calc(var(--border-radius) * 1.5);
   background: var(--body-bg);
   color: var(--text-color);
-  text-align: left;
+  text-align: start;
   min-width: 0;
   font-size: 14px;
   line-height: 1.4;
@@ -144,7 +144,7 @@
   overflow: hidden;
   isolation: isolate;
   cursor: pointer;
-  text-align: left;
+  text-align: start;
 
   &--0 {
     --stance-c: var(--stance-0);
@@ -175,13 +175,14 @@
   }
 
   .icon {
-    margin-right: 2px;
+    margin-inline-end: 2px;
   }
 }
 
 .StanceChoice-fill {
   position: absolute;
-  inset: 0 auto 0 0;
+  inset-block: 0;
+  inset-inline: 0 auto;
   width: var(--stance-fill, 0%);
   background: var(--stance-c);
   opacity: 0.2;
@@ -219,7 +220,7 @@
   background: var(--body-bg);
   color: var(--text-color);
   font: inherit;
-  text-align: left;
+  text-align: start;
   overflow: hidden;
   cursor: pointer;
 
@@ -348,7 +349,7 @@
 }
 
 .StanceHistogram-count {
-  text-align: right;
+  text-align: end;
   min-width: 2ch;
 }
 
@@ -399,7 +400,7 @@ html:not(#x-hi) .StanceCard .Button--link.StanceCard-link {
 .StanceFilter-label {
   font-size: 13px;
   color: var(--muted-color);
-  margin-right: 2px;
+  margin-inline-end: 2px;
 }
 
 .StanceFilter-chip {
@@ -430,7 +431,8 @@ html:not(#x-hi) .StanceCard .Button--link.StanceCard-link {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 1px 9px 1px 7px;
+  padding-block: 1px;
+  padding-inline: 7px 9px;
   border-radius: 999px;
   font-size: 12px;
   font-weight: 700;
@@ -458,7 +460,7 @@ html:not(#x-hi) .StanceCard .Button--link.StanceCard-link {
     }
   }
   &--changed {
-    margin-left: 4px;
+    margin-inline-start: 4px;
     padding: 1px 8px;
     font-weight: 600;
     color: var(--muted-color);
@@ -576,9 +578,9 @@ html:not(#x-hi) .StanceCard .Button--link.StanceCard-link {
   cursor: pointer;
 
   & + & {
-    border-left-width: 1px;
-    border-left-style: solid;
-    border-left-color: var(--control-bg);
+    border-inline-start-width: 1px;
+    border-inline-start-style: solid;
+    border-inline-start-color: var(--control-bg);
   }
   &.is-active {
     background: var(--primary-color);
@@ -705,7 +707,7 @@ html:not(#x-hi) .StanceVoters-user {
 // ---------------------------------------------------------------- the Stances page and sidebar
 
 .StancesNav-count {
-  margin-left: 6px;
+  margin-inline-start: 6px;
   padding: 0 7px;
   border-radius: 999px;
   font-size: 11px;
@@ -776,7 +778,7 @@ html:not(#x-hi) .StanceVoters-user {
 }
 
 .StancesPage-count {
-  margin-left: 6px;
+  margin-inline-start: 6px;
   font-size: 12px;
   opacity: 0.85;
 }
@@ -812,7 +814,7 @@ html:not(#x-hi) .StanceVoters-user {
       display: flex;
       align-items: baseline;
       gap: 6px;
-      text-align: left;
+      text-align: start;
 
       strong {
         display: inline;
@@ -849,7 +851,7 @@ html:not(#x-hi) .StancesPage-question {
 
 .StancesPage-needs {
   display: inline-block;
-  margin-left: 6px;
+  margin-inline-start: 6px;
   padding: 0 7px;
   border-radius: 999px;
   font-size: 11px;
@@ -901,7 +903,7 @@ html:not(#x-hi) .StancesPage-question {
 }
 
 .StancesPage-votes {
-  text-align: right;
+  text-align: end;
   font-size: 12px;
   color: var(--muted-color);
 

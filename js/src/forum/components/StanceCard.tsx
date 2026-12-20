@@ -366,7 +366,9 @@ export default class StanceCard extends Component<CardAttrs> {
     const w = menu.offsetWidth;
     const below = r.bottom + 4 + h <= window.innerHeight;
     menu.style.top = Math.max(4, below ? r.bottom + 4 : r.top - h - 4) + 'px';
-    menu.style.left = Math.max(4, Math.min(r.right - w, window.innerWidth - w - 4)) + 'px';
+    // The menu lines up with its button's end edge: the right in left-to-right, the left in right-to-left.
+    const x = getComputedStyle(toggle).direction === 'rtl' ? r.left : r.right - w;
+    menu.style.left = Math.max(4, Math.min(x, window.innerWidth - w - 4)) + 'px';
     const close = () => {
       if (toggle.closest('.Dropdown')?.classList.contains('open')) toggle.click();
     };
