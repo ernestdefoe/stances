@@ -40,7 +40,8 @@
         "flarum/lock": "Locked discussions take no votes",
         "fof/badges": "Badges for stance blocks voted in and added",
         "fof/merge-discussions": "Blocks follow their posts into the merged discussion",
-        "flarum/gdpr": "Votes and blocks in a member's data export and erasure"
+        "flarum/gdpr": "Votes and blocks in a member's data export and erasure",
+        "ianm/gravatar": "The list of voters shows the same Gravatar pictures as the rest of the forum."
     },
     "autoload": {
         "psr-4": {
@@ -68,7 +69,8 @@
                 "flarum/gdpr",
                 "flarum/lock",
                 "fof/merge-discussions",
-                "flarum/approval"
+                "flarum/approval",
+                "ianm/gravatar"
             ]
         }
     },
@@ -78,7 +80,8 @@
         "flarum/lock": "^2.0",
         "flarum/phpstan": "^2.0",
         "flarum/tags": "^2.0",
-        "flarum/testing": "^2.0"
+        "flarum/testing": "^2.0",
+        "ianm/gravatar": "^2.0"
     },
     "scripts": {
         "test": [

@@ -2,6 +2,7 @@
 
 namespace ErnestDefoe\Stances\Api;
 
+use ErnestDefoe\Stances\Pictures;
 use ErnestDefoe\Stances\Presenter;
 use ErnestDefoe\Stances\Vote;
 use Flarum\Http\RequestUtil;
@@ -21,7 +22,7 @@ class VotersController extends Handler
 {
     public const PAGE = 50;
 
-    public function __construct(private readonly Presenter $presenter)
+    public function __construct(private readonly Presenter $presenter, private readonly Pictures $pictures)
     {
     }
 
@@ -59,7 +60,7 @@ class VotersController extends Handler
                     'id' => $user->id,
                     'username' => $user->username,
                     'displayName' => $user->display_name,
-                    'avatarUrl' => $user->avatar_url,
+                    'avatarUrl' => $this->pictures->of($user),
                     'slug' => $user->slug ?? $user->username,
                 ],
             ];

@@ -24,6 +24,7 @@ use ErnestDefoe\Stances\Console\PruneCommand;
 use ErnestDefoe\Stances\Http\PageContent;
 use ErnestDefoe\Stances\Listener;
 use ErnestDefoe\Stances\Notification\MilestoneBlueprint;
+use ErnestDefoe\Stances\Pictures;
 use Flarum\Api\Context;
 use Flarum\Api\Resource\DiscussionResource;
 use Flarum\Api\Resource\ForumResource;
@@ -179,6 +180,8 @@ return [
 
     // A member's votes and the blocks they added in their data export; erased with them.
     (new Extend\Conditional())
+        // Members' pictures follow the Gravatar extension's settings.
+        ->whenExtensionEnabled('ianm-gravatar', fn () => [new Pictures()])
         ->whenExtensionEnabled('flarum-gdpr', fn () => [
             (new \Flarum\Gdpr\Extend\UserData())->addType(\ErnestDefoe\Stances\Gdpr\StancesData::class),
         ]),
